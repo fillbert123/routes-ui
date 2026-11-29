@@ -1,4 +1,4 @@
-<div 
+<aside 
   class="side-panel"
   [class.side-panel-desktop]="!isMobile()"
   [class.side-panel-mobile]="isMobile()"
@@ -10,28 +10,49 @@
     <!-- <stage-documentation/> -->
     @switch (currentStage) {
       @case ('line') {
-        <stage-line/>
+        <stage-line
+          class="side-panel__content__panel"
+          [class.side-panel__content__panel-active]="currentStage === 'line'"
+          [class.side-panel__content__panel-exit]="currentStage !== 'line'"
+          [class.enter-right]="currentStage !== 'line'"
+        />
       }
       @case ('routeGroup') {
         <stage-route
+          class="side-panel__content__panel"
           [routeGroupId]="currentId"
+          [class.side-panel__content__panel-active]="currentStage === 'routeGroup'"
+          [class.side-panel__content__panel-exit]="currentStage !== 'routeGroup'"
+          [class.enter-right]="currentStage !== 'routeGroup'"
         />
       }
       @case ('station') {
         <stage-station
+          class="side-panel__content__panel"
           [stationId]="currentId"
+          [class.side-panel__content__panel-active]="currentStage === 'station'"
+          [class.side-panel__content__panel-exit]="currentStage !== 'station'"
+          [class.enter-right]="currentStage !== 'station'"
         />
       }
       @case ('search') {
         <stage-search
+          class="side-panel__content__panel"
           [searchQuery]="currentId"  
+          [class.side-panel__content__panel-active]="currentStage === 'search'"
+          [class.side-panel__content__panel-exit]="currentStage !== 'search'"
+          [class.enter-right]="currentStage !== 'search'"
         />
       }
       @case ('direction') {
         <stage-direction
+          class="side-panel__content__panel"
           [stationId]="currentId"
+          [class.side-panel__content__panel-active]="currentStage === 'direction'"
+          [class.side-panel__content__panel-exit]="currentStage !== 'direction'"
+          [class.enter-right]="currentStage !== 'direction'"
         />
       }
     }
   </section>
-</div>
+</aside>

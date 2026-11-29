@@ -7,9 +7,16 @@
     [badgeColor]="(routeGroupData) ? routeGroupData.color : null"
   />
 
-  <component-selection
+  <!-- <component-segmented
     [status]="headerStatus"
     [selectionData]="(routeGroupData) ? routeGroupData.route : null"
+    (routeIdUpdate)="handleIdUpdate($event)"
+  /> -->
+
+  <component-selection
+    [kind]="'terminus'"
+    [status]="headerStatus"
+    [selectionData]="selectionData"
     (routeIdUpdate)="handleIdUpdate($event)"
   />
 

@@ -1,13 +1,14 @@
 import { Component, Input, SimpleChanges } from '@angular/core';
 import { RouteService } from '../../service/api/route.service';
 import { TitleComponent } from "../../component/title/title.component";
-import { SelectionComponent } from "../../component/selection/selection.component";
+import { SegmentedComponent } from "../../component/segmented/segmented.component";
 import { ListComponent } from "../../component/list/list.component";
+import { SelectionComponent } from '../../component/selection/selection.component';
 
 @Component({
   selector: 'stage-route',
   standalone: true,
-  imports: [TitleComponent, SelectionComponent, ListComponent],
+  imports: [TitleComponent, SegmentedComponent, ListComponent, SelectionComponent],
   templateUrl: './route.component.html',
   styleUrl: './route.component.scss'
 })
@@ -18,6 +19,7 @@ export class RouteComponent {
   dataStatus: 'active' | 'loading' = 'loading';
   routeData: any;
   routeId: any;
+  selectionData: any = [];
 
   constructor(private routeService: RouteService) { };
 
@@ -33,6 +35,7 @@ export class RouteComponent {
       next: (res) => {
         this.routeGroupData = res;
         this.headerStatus = 'active';
+        this.setSelectionData(res);
       },
       error: (err) => {
         console.log('error', err);
@@ -56,5 +59,27 @@ export class RouteComponent {
   handleIdUpdate(id: any) {
     this.routeId = id;
     this.fetchRouteById(this.routeId);
+  }
+
+  setSelectionData(data: any) {
+    data.route.forEach((selection: any) => {
+      this.selectionData = [...this.selectionData, {
+        'id': selection.id,
+        'label': this.getSelectionLabel(selection),
+        'data': selection
+      }]
+    })
+  }
+
+  getSelectionLabel(selection: any) {
+    if (selection.loopDirection) {
+      return `${selection.loopDirection.name} service`;
+    } else if (selection.via) {
+      return `For ${selection.currentTerminus.end.name} via ${selection.via.name}`;
+    } else if(selection.currentTerminus.end.name === selection.completeTerminus.end.name) {
+      return `For ${selection.currentTerminus.end.name}`;
+    } else {
+      return `For ${selection.currentTerminus.end.name} / ${selection.completeTerminus.end.name}`
+    }
   }
 }

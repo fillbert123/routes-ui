@@ -77,12 +77,14 @@ export class SidePanelComponent {
   }
 
   setNavigateToStage(to: Stage, data: any) {
-    this.currentId = data;
+    // setTimeout(() => {
+      this.currentId = data;
+    // }, 5000)
     if(this.currentStage !== to) {
       this.currentStage = to;
       this.breadcrumbs.push({
         stage: this.currentStage,
-        id: this.currentId
+        id: data
       })
     }
   }

@@ -3,7 +3,7 @@ import { AtomicComponent } from "../../component/atomic/atomic.component";
 import { SearchBarComponent } from "../../component/search-bar/search-bar.component";
 import { TitleComponent } from "../../component/title/title.component";
 import { BadgeComponent } from "../../component/badge/badge.component";
-import { SelectionComponent } from "../../component/selection/selection.component";
+import { SegmentedComponent } from "../../component/segmented/segmented.component";
 import { FigureDirectionComponent } from "../../component/figure/figure-direction/figure-direction.component";
 import { FigureComponent } from "../../component/figure/figure.component";
 import { ButtonComponent } from "../../component/button/button.component";
@@ -18,7 +18,7 @@ import { InputTextComponent } from "../../component/input/input-text/input-text.
     SearchBarComponent,
     TitleComponent,
     BadgeComponent,
-    SelectionComponent,
+    SegmentedComponent,
     FigureDirectionComponent,
     FigureComponent,
     ButtonComponent,

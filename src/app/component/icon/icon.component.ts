@@ -62,6 +62,10 @@ export class IconComponent {
         return "url('/assets/icons/flag.fill.svg')";
       case 'time':
         return "url('/assets/icons/timer.svg')";
+      case 'chevron-down':
+        return "url('/assets/icons/chevron.down.svg')";
+      case 'check':
+        return "url('/assets/icons/checkmark.svg')";
       default:
         return;
     }

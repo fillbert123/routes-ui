@@ -1,39 +1,25 @@
 .selection-item {
-  padding: 8px;
+  height: 36px;
+  width: 100%;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  justify-content: space-between;
   align-items: center;
-  gap: 4px;
-  border-radius: 20px;
-  transition: 0.2s;
+  &-active {
+    padding: 8px 12px 8px 8px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.2s;
+    &:hover {
+      background-color: var(--transparent);
+      border-radius: 16px;
+      cursor: pointer;
+    }
+  }
   &__label {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 4px;
-    &__arrow {
-      width: 16px;
-    }
-  }
-  &__subtext {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 2px;
-    &__text {
-      color: var(--semiwhite);
-      margin: 0;
-    }
-  }
-  &-loading {
-    width: 128px;
-    height: 19px;
-    border-radius: 4px;
-    background-color: var(--transparent);
-  }
-  &:hover {
-    border-radius: 20px;
-    background-color: var(--transparent);
-    cursor: pointer;
+    margin: 0;
   }
 }

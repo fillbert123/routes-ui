@@ -1,6 +1,6 @@
 {
   "name": "routes-ui",
-  "version": "2.0.5 - Enhance Direction Info",
+  "version": "2.1.0 - UI Enhancement",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
