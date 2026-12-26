@@ -22,7 +22,6 @@ export class SelectionComponent {
   isHovered: boolean = false;
 
   ngOnChanges(changes: SimpleChanges) {
-    console.log('this', this);
     if(changes['selectionData'] && this.selectionData && this.selectionData.length > 0) {
       const selectionLength = this.selectionData.length;
       this.setSelection(this.selectionData[selectionLength - 1].label, selectionLength - 1, this.selectionData[selectionLength - 1].id);
