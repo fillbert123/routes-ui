@@ -62,6 +62,7 @@ export class RouteComponent {
   }
 
   setSelectionData(data: any) {
+    this.selectionData = [];
     data.route.forEach((selection: any) => {
       this.selectionData = [...this.selectionData, {
         'id': selection.id,
