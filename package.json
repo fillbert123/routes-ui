@@ -1,6 +1,6 @@
 {
   "name": "routes-ui",
-  "version": "2.2.0 - System Map Update",
+  "version": "2.2.1 - System Map Update Bug Fix",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

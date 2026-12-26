@@ -15,6 +15,6 @@ export class SystemMapComponent {
   constructor(private actionService: ActionService) { }
 
   emitItem(id: number, type: string) {
-    this.actionService.navigate(type, id)
+    this.actionService.navigate(type, id);
   }
 }
